@@ -1,0 +1,15 @@
+# /etc/caddy/Caddyfile
+# Caddy terminates TLS and proxies HTTP + WebSocket upgrades automatically.
+
+support.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "same-origin"
+    }
+}

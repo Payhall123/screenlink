@@ -1,0 +1,13 @@
+node_modules/
+data/
+build/
+dist/
+.env
+*.log
+agent/dist/
+target/
+.cloud-attachments/
+.devin/
+.freebuff/
+docs/screenshots/debug-*.png
+agent/test-capture.jpg

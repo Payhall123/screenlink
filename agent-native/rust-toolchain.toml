@@ -1,0 +1,7 @@
+# rustup reads this file on every cargo invocation from agent-native/ and
+# auto-installs anything listed here that is missing. Keeping the target
+# list here means build.ps1 never has to run `rustup target add` manually.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"]

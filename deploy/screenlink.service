@@ -1,0 +1,23 @@
+[Unit]
+Description=ScreenLink remote support server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=screenlink
+Group=screenlink
+WorkingDirectory=/opt/screenlink
+EnvironmentFile=/opt/screenlink/.env
+ExecStart=/opt/screenlink/server-rs/target/release/server-rs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/screenlink/data
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

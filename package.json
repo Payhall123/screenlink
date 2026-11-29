@@ -1,0 +1,26 @@
+{
+  "name": "screenlink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ScreenLink — affordable remote support and unattended access",
+  "scripts": {
+    "start": "cargo run --release --manifest-path server-rs/Cargo.toml",
+    "smoke": "node scripts/smoke.js",
+    "test:consent": "node scripts/consent-test.js",
+    "test:files": "node scripts/file-test.js",
+    "test:jpeg": "node scripts/jpeg-test.js",
+    "test:browser": "node scripts/browser-test.js",
+    "test:session-app": "node scripts/session-app-test.js",
+    "test:ui": "node scripts/ui-test.js",
+    "test:reconnect": "node scripts/reconnect-ui-test.js",
+    "test:workforce": "node scripts/wf-e2e-test.js",
+    "test:workforce-managed": "node scripts/wf-managed-test.js",
+    "test:bulk-link": "node scripts/bulk-link-test.js",
+    "test:workforce-ui": "node scripts/wf-ui-test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.4"
+  }
+}

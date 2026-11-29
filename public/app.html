@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console · ScreenLink</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b82f6'/><rect x='7' y='9' width='18' height='12' rx='2' fill='none' stroke='white' stroke-width='2'/><path d='M12 24h8' stroke='white' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <div class="sb-brand">ScreenLink<small>Support console</small></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-label">Workspace</div>
+      <div class="sb-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="sb-item" data-view="sessions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Sessions</span><span class="count" id="nav-sessions">0</span>
+      </div>
+      <div class="sb-item" data-view="devices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Devices</span><span class="count" id="nav-devices">0</span>
+      </div>
+      <div class="sb-item" data-view="workforce">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3 .2 5 2.7 5 5.5"/></svg>
+        <span>Workforce</span><span class="badge business" style="margin-left:auto">$99</span>
+      </div>
+      <div class="sb-label">Operations</div>
+      <div class="sb-item" data-view="toolbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2z"/></svg>
+        <span>Toolbox</span>
+      </div>
+      <div class="sb-item" data-view="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+        <span>Reports</span>
+      </div>
+      <div class="sb-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Settings</span>
+      </div>
+    </nav>
+    <div class="sb-foot">
+      <div class="user-chip">
+        <div class="avatar" id="avatar">A</div>
+        <div style="flex:1;min-width:0"><b id="user-name">Admin</b><span id="user-email">admin@screenlink.local</span></div>
+        <button class="icon-btn" id="logout" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="spacer"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="global-search" placeholder="Search devices, sessions…">
+      </div>
+      <button class="btn btn-primary" id="new-session-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        New session
+      </button>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid">
+          <div class="stat live"><div class="k">Devices online</div><div class="v" id="stat-online">0</div><div class="s" id="stat-devices">0 registered</div></div>
+          <div class="stat"><div class="k">Active sessions</div><div class="v" id="stat-active">0</div><div class="s">waiting or live</div></div>
+          <div class="stat"><div class="k">Sessions today</div><div class="v" id="stat-today">0</div><div class="s">since midnight</div></div>
+          <div class="stat"><div class="k">Completed</div><div class="v" id="stat-completed">0</div><div class="s">all time</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Recent sessions</h2><div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" data-goto="sessions">View all</button>
+            </div>
+            <table class="table">
+              <thead><tr><th>Session</th><th>Device</th><th>Status</th><th>Started</th><th></th></tr></thead>
+              <tbody id="recent-sessions"><tr><td colspan="5"><div class="empty"><b>No sessions yet</b><span>Start one with the New session button.</span></div></td></tr></tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;gap:18px">
+            <div class="card">
+              <div class="card-head"><h2>Start a support session</h2></div>
+              <div class="card-body">
+                <div class="field"><label>What is this about? (optional)</label><input class="input" id="quick-note" placeholder="e.g. POS printer offline"></div>
+                <button class="btn btn-primary btn-block" id="quick-start">Create session link</button>
+                <div class="hint" style="margin-top:12px">You'll get a 9-character code and a link to send the end user. No install needed for view-only.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Connect to a device</h2></div>
+              <div class="card-body">
+                <select class="input" id="quick-device"><option value="">Select an online device…</option></select>
+                <button class="btn btn-soft btn-block" id="quick-connect" style="margin-top:10px">Connect unattended</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SESSIONS -->
+      <section class="view" id="view-sessions">
+        <div class="card">
+          <div class="card-head">
+            <h2>All sessions</h2><div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="refresh-sessions">Refresh</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>Code</th><th>Device</th><th>Technician</th><th>Status</th><th>Started</th><th>Duration</th><th></th></tr></thead>
+            <tbody id="sessions-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DEVICES -->
+      <section class="view" id="view-devices">
+        <div class="card">
+          <div class="card-head">
+            <h2>Devices</h2><div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="refresh-devices">Refresh</button>
+            <button class="btn btn-soft btn-sm" id="show-install">Add device</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>Device</th><th>Status</th><th>Platform</th><th>Access</th><th>Last seen</th><th></th></tr></thead>
+            <tbody id="devices-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- WORKFORCE (Business $99/mo) -->
+      <section class="view" id="view-workforce">
+        <div class="stat-grid">
+          <div class="stat live"><div class="k">Monitored</div><div class="v" id="wf-monitored">0</div><div class="s" id="wf-enrolled">0 enrolled</div></div>
+          <div class="stat"><div class="k">Awaiting consent</div><div class="v" id="wf-pending">0</div><div class="s">employee approval</div></div>
+          <div class="stat"><div class="k">Samples today</div><div class="v" id="wf-today">0</div><div class="s" id="wf-last">no samples yet</div></div>
+          <div class="stat"><div class="k">Plan</div><div class="v" style="font-size:18px">$99<span style="font-size:10px;color:var(--dim)">/mo</span></div><div class="s">Business Workforce</div></div>
+        </div>
+
+        <div class="grid-2b">
+          <div class="card">
+            <div class="card-head">
+              <h2>Employees</h2><div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" id="wf-silent">Silent install</button>
+              <button class="btn btn-soft btn-sm" id="wf-enroll">Enroll device</button>
+            </div>
+            <table class="table">
+              <thead><tr><th>Employee</th><th>Device</th><th>Consent</th><th>Status</th><th></th></tr></thead>
+              <tbody id="wf-employees"></tbody>
+            </table>
+            <div class="hint" style="padding:0 14px 14px">Consent-based by design: the employee approves the visible policy once. From here you can start remote support, lock or restart the device, disable it, and restrict features per employee. No hidden mode, no keystroke logging.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Monitoring policy</h2></div>
+            <div class="card-body">
+              <div class="wf-note">Consent-first: saving a policy pauses monitoring until each employee approves the new version.</div>
+              <div class="grid-2b" style="gap:10px">
+                <div class="field"><label>Screenshot interval (sec)</label><input class="input" id="wf-interval" type="number" min="15" max="3600"></div>
+                <div class="field"><label>Idle threshold (sec)</label><input class="input" id="wf-idle" type="number" min="30" max="7200"></div>
+              </div>
+              <div class="field"><label>Retention (days)</label><input class="input" id="wf-retention" type="number" min="1" max="365"></div>
+              <label class="wf-check"><input type="checkbox" id="wf-screenshots"> Capture periodic screenshots</label>
+              <button class="btn btn-soft" id="wf-save-policy" style="margin-top:12px">Save policy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-head">
+            <h2>Activity timeline</h2><div class="spacer"></div>
+            <select class="input" id="wf-filter" style="max-width:220px"><option value="">All employees</option></select>
+            <a class="btn btn-ghost btn-sm" href="/api/reports/workforce.csv">Export CSV</a>
+            <button class="btn btn-ghost btn-sm" id="wf-refresh">Refresh</button>
+          </div>
+          <div class="wf-timeline" id="wf-timeline"></div>
+        </div>
+      </section>
+
+      <!-- TOOLBOX -->
+      <section class="view" id="view-toolbox">
+        <div class="grid-2b">
+          <div class="card">
+            <div class="card-head"><h2>Toolbox</h2><div class="spacer"></div><span class="tiny muted" id="tool-count">0 tools</span></div>
+            <table class="table">
+              <thead><tr><th>Tool</th><th>Size</th><th>Added</th><th></th></tr></thead>
+              <tbody id="tools-body"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Upload a tool</h2></div>
+            <div class="card-body">
+              <div class="dropzone" id="tool-drop">
+                <b>Drop a file here</b><br>or click to browse<br><span class="tiny">Scripts, installers, portable utilities · max 100 MB</span>
+              </div>
+              <input type="file" id="tool-file" class="hidden">
+              <div class="hint" style="margin-top:10px">Tools are stored on your server. During a session you can push and run one on the endpoint.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="view-reports">
+        <div class="card">
+          <div class="card-head">
+            <h2>Audit log</h2><div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="/api/reports/sessions.csv">Export sessions CSV</a>
+            <button class="btn btn-ghost btn-sm" id="refresh-events">Refresh</button>
+          </div>
+          <table class="table">
+            <thead><tr><th>When</th><th>Event</th><th>Detail</th><th>Actor</th><th>Session</th></tr></thead>
+            <tbody id="events-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="grid-2b">
+          <div class="card">
+            <div class="card-head"><h2>Your account</h2></div>
+            <div class="card-body">
+              <div class="field"><label>Name</label><input class="input" id="set-name" disabled></div>
+              <div class="field"><label>Email</label><input class="input" id="set-email" disabled></div>
+              <div class="field"><label>Role</label><input class="input" id="set-role" disabled></div>
+              <div class="field"><label>Current password</label><input class="input" id="set-current" type="password" placeholder="••••••••"></div>
+              <div class="field"><label>New password</label><input class="input" id="set-new" type="password" placeholder="At least 8 characters"></div>
+              <button class="btn btn-soft" id="change-password">Update password</button>
+            </div>
+          </div>
+          <div style="display:grid;gap:14px">
+            <div class="card">
+              <div class="card-head"><h2>Downloads</h2></div>
+              <div class="card-body">
+                <div class="hint" style="margin-bottom:10px">ScreenLink Desktop and the endpoint agent are available on the public download page.</div>
+                <a class="btn btn-soft" href="/download">Open download page</a>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Server</h2></div>
+              <div class="card-body">
+                <div class="mini-stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></div><div>Self-hosted instance</div><div class="spacer"></div><span class="badge online">online</span></div>
+                <div class="mini-stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><div>Transport</div><div class="spacer"></div><span class="tiny mono">TLS / WSS</span></div>
+                <div class="mini-stat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div>Version</div><div class="spacer"></div><span class="tiny mono">0.1.0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="admin-users-card" style="margin-top:18px">
+          <div class="card-head">
+            <h2>Users</h2><div class="spacer"></div>
+            <span class="tiny muted" id="users-count">0 users</span>
+          </div>
+          <div class="card-body" style="border-bottom:1px solid var(--line)">
+            <div class="grid-2b" style="gap:10px">
+              <div class="field"><label for="new-user-email">Email</label><input class="input" id="new-user-email" type="email" placeholder="tech@company.com" autocomplete="off"></div>
+              <div class="field"><label for="new-user-name">Name</label><input class="input" id="new-user-name" placeholder="Full name" autocomplete="off"></div>
+              <div class="field"><label for="new-user-role">Role</label><select class="input" id="new-user-role"><option value="tech">Technician</option><option value="admin">Administrator</option></select></div>
+              <div class="field"><label>Workforce</label><label class="wf-check"><input type="checkbox" id="new-user-workforce"> Allow access to Workforce</label></div>
+            </div>
+            <button class="btn btn-primary" id="create-user">Create user</button>
+            <div class="hint" style="margin-top:10px">The API key is generated automatically. Share it with the user once — they sign in with their email and this key.</div>
+          </div>
+          <div class="hidden" id="new-user-key-box" style="padding:14px;border-bottom:1px solid var(--line)">
+            <div class="hint" style="margin-bottom:8px">API key for <b id="new-user-key-email"></b> — copy it now and send it to the user.</div>
+            <div class="copy-line"><code id="new-user-key"></code><button class="btn btn-xs btn-ghost" id="copy-user-key">Copy</button></div>
+          </div>
+          <table class="table">
+            <thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Workforce</th><th>Created</th><th></th></tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- SESSION VIEWER -->
+<div class="session" id="session">
+  <header class="session-head">
+    <button class="icon-btn" id="session-back" title="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </button>
+    <div>
+      <div class="s-title" id="s-device">Session</div>
+      <div class="s-sub"><span id="s-code">—</span> · <span id="s-tech">—</span> · <span id="s-timer">00:00</span></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge waiting" id="s-status">waiting</span>
+    <span class="badge business hidden" id="s-workforce">Workforce</span>
+    <span class="badge hidden" id="s-consent" title="Consent recorded for this device">consent</span>
+    <span class="badge rec hidden" id="s-rec"><span class="rec-dot"></span> REC</span>
+    <button class="btn btn-ghost btn-sm hidden" id="btn-bulk-link" title="Generate one link that enrolls many Workforce devices and attaches them to this session">Bulk link</button>
+    <a class="btn btn-ghost btn-sm" id="btn-session-app" href="#" target="_blank" rel="noopener" title="Endpoint installer - no UAC prompt, then the agent connects">Installer (.exe)</a>
+    <button class="btn btn-ghost btn-sm" id="btn-reveal" title="Show the status panel and consent text on the endpoint">Reveal on endpoint</button>
+    <button class="btn btn-ghost btn-sm" id="btn-record">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg>
+      Record
+    </button>
+    <button class="btn btn-danger btn-sm" id="btn-end">End session</button>
+  </header>
+
+  <div class="roster-wrap hidden" id="s-roster-wrap">
+    <div class="roster-head"><b>Devices in this session</b><span id="s-roster-count"></span></div>
+    <table class="roster">
+      <thead><tr><th>Device</th><th>Host</th><th>OS</th><th>State</th><th></th></tr></thead>
+      <tbody id="s-roster"></tbody>
+    </table>
+  </div>
+
+  <div class="session-body">
+    <div class="viewer">
+      <div class="wf-session-banner hidden" id="s-restriction"></div>
+      <div class="display-bar">
+        <div class="display-tabs" id="monitor-tabs">
+          <span class="display-tab active" data-monitor="">Display</span>
+        </div>
+        <div class="spacer"></div>
+        <span class="display-meta" id="display-meta">waiting for frames</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="screen-scroll" id="screen-scroll">
+          <div class="screen-frame" id="screen-frame">
+            <canvas id="screen" width="1280" height="720"></canvas>
+          </div>
+        </div>
+        <div class="waiting-screen" id="waiting">
+          <div>
+            <div class="pulse">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <b id="waiting-title">Waiting for the endpoint…</b>
+            <span id="waiting-sub">Send the session link to the end user.</span>
+            <div style="margin-top:14px"><button class="btn btn-soft btn-sm" id="copy-link">Copy session link</button></div>
+          </div>
+        </div>
+        <div class="mirror-warning hidden" id="mirror-warning">
+          Same-PC preview: the agent is running on this computer, so the viewer shows itself recursively. Use a second device for a true remote view.
+        </div>
+        <div class="self-guard hidden" id="self-guard">
+          <div class="self-guard-card">
+            <div class="sg-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <b>Self-preview paused</b>
+            <span>This agent is running on the same computer as the console. Streaming it live would show the console inside itself — the endless “multiplying screen”. Start it only if you want to test the loopback view.</span>
+            <div class="sg-actions">
+              <button class="btn btn-primary btn-sm" id="self-start">Start self-preview</button>
+              <button class="btn btn-ghost btn-sm" id="self-dismiss">Use a second device</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-tools" id="stage-tools">
+          <button class="tool active" id="tool-control" title="Toggle remote control (Ctrl+Alt+K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg> Control
+          </button>
+          <button class="tool" id="tool-mode" title="Silent input: injects input without moving the employee's cursor or drawing anything on their screen" disabled>Silent</button>
+          <button class="tool" id="tool-pause" title="Pause or resume the live stream">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5v14M16 5v14"/></svg> Pause
+          </button>
+          <div class="tool-sep"></div>
+          <button class="tool icon-only" id="zoom-out" title="Zoom out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-4.3-4.3"/></svg>
+          </button>
+          <button class="tool zoom-level" id="zoom-level" title="Reset to fit">Fit</button>
+          <button class="tool icon-only" id="zoom-in" title="Zoom in">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M21 21l-4.3-4.3"/></svg>
+          </button>
+          <button class="tool icon-only" id="tool-full" title="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+          <div class="tool-sep"></div>
+          <select class="tool select" id="stream-preset" title="Stream profile: balance responsiveness, image detail, and bandwidth">
+            <option value="responsive">Responsive - 12 fps</option>
+            <option value="balanced" selected>Balanced - 10 fps</option>
+            <option value="sharp">Sharp - 8 fps</option>
+          </select>
+          <div class="tool-sep"></div>
+          <button class="tool" id="tool-clipboard" title="Push your clipboard to the endpoint">Clipboard</button>
+          <button class="tool" id="tool-lock" title="Lock endpoint">Lock</button>
+          <button class="tool" id="tool-reboot" title="Reboot endpoint">Reboot</button>
+          <div class="tool-sep"></div>
+          <button class="tool" id="tool-hide-controls" aria-controls="stage-tools" aria-expanded="true" title="Hide the bottom controls to see more of the screen">Hide controls</button>
+        </div>
+        <button class="stage-tools-reveal hidden" id="tool-show-controls" aria-controls="stage-tools" aria-expanded="false" title="Show viewer controls">Show controls</button>
+      </div>
+    </div>
+
+    <aside class="side-panel" id="side-panel">
+      <div class="tabs">
+        <div class="tab active" data-pane="chat">Chat</div>
+        <div class="tab" data-pane="files">Files</div>
+        <div class="tab" data-pane="cmd">Commands</div>
+        <div class="tab" data-pane="info">Info</div>
+        <div class="tab" data-pane="audit">Audit</div>
+      </div>
+      <div class="panes">
+        <div class="pane active" id="pane-chat">
+          <div class="chat-log" id="chat-log"></div>
+          <form class="chat-form" id="chat-form">
+            <input class="input" id="chat-input" placeholder="Message the end user…" autocomplete="off">
+            <button class="btn btn-primary btn-sm" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="pane" id="pane-files">
+          <div class="pane-pad">
+            <div class="dropzone" id="file-drop"><b>Drop files here</b><br>or click to send to the endpoint</div>
+            <input type="file" id="file-input" class="hidden" multiple>
+            <div class="progress"><i id="file-progress"></i></div>
+            <div class="field" style="margin-top:14px">
+              <label>Pull a file from the endpoint</label>
+              <div class="row"><input class="input" id="file-path" placeholder="C:\Users\Public\report.txt"><button class="btn btn-soft btn-sm" id="file-get">Get</button></div>
+            </div>
+            <div class="file-list" id="file-list"></div>
+            <div class="hint" style="margin-top:10px">Incoming files are saved to <span class="mono">Downloads\ScreenLink</span> on the endpoint. Pulled files download through your browser.</div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-cmd">
+          <div class="term">
+            <div class="term-out" id="term-out">ScreenLink remote shell — PowerShell\nRuns as the agent user. Type a command below.\n\n</div>
+            <div class="term-in">
+              <input class="input" id="cmd-input" placeholder="Get-Service | Where-Object Status -eq 'Stopped'" autocomplete="off">
+              <button class="btn btn-primary btn-sm" id="cmd-run">Run</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-info">
+          <div class="pane-pad">
+            <div class="info-grid" id="info-grid"></div>
+            <div class="field" style="margin-top:14px"><label>System actions</label>
+              <div class="row" style="flex-wrap:wrap">
+                <button class="btn btn-ghost btn-sm" data-action="lock">Lock screen</button>
+                <button class="btn btn-ghost btn-sm" data-action="logoff">Log off</button>
+                <button class="btn btn-danger btn-sm" data-action="reboot">Reboot</button>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px"><label>Push &amp; run a tool</label>
+              <select class="input" id="session-tools"><option value="">Select a toolbox item…</option></select>
+              <button class="btn btn-soft btn-sm" id="run-tool" style="margin-top:8px">Run on endpoint</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" id="pane-audit">
+          <div class="pane-pad" id="session-audit"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- NEW SESSION MODAL -->
+<div class="modal-wrap" id="modal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modal-title">New support session</h3><div style="flex:1"></div><button class="icon-btn" id="modal-close">✕</button></div>
+    <div class="modal-body" id="modal-body">
+      <div class="field"><label>Session type</label>
+        <select class="input" id="modal-mode">
+          <option value="single">Single device - one endpoint joins</option>
+          <option value="bulk">Bulk - a roster of many devices in one session</option>
+        </select>
+      </div>
+      <div id="modal-single-fields">
+      <div class="field"><label>Device (optional)</label><select class="input" id="modal-device"><option value="">Ad-hoc - send a link to any device</option></select></div>
+      <div class="field"><label>Endpoint install option</label>
+        <select class="input" id="modal-install-mode">
+          <option value="normal">Normal install - endpoint sees a consent window</option>
+          <option value="silent">Silent install - no administrator approval</option>
+        </select>
+      </div>
+      </div>
+      <div class="hidden" id="modal-bulk-fields">
+        <div class="field"><label>Organization name</label><input class="input" id="modal-org" placeholder="e.g. Acme Ltd" autocomplete="off"></div>
+        <div class="field"><label>Max devices</label><input class="input" id="modal-max" type="number" min="1" max="1000" value="100"></div>
+        <div class="field"><label>Link expires in (hours)</label><input class="input" id="modal-hours" type="number" min="1" max="2160" value="72"></div>
+        <div class="hint">Every machine that runs the enrolment link joins this same session. They appear in the roster; pick a row to control that machine.</div>
+      </div>
+      <div class="field"><label>Note</label><input class="input" id="modal-note" placeholder="What are we fixing?"></div>
+      <div class="hint">For ad-hoc sessions the end user opens the link and either runs the agent for full control or shares their screen in the browser (view-only).</div>
+    </div>
+    <div class="modal-foot" id="modal-foot">
+      <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-create">Create session</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/js/socket.io.js"></script>
+<script src="/js/app.js?v=20261115-6"></script>
+</body>
+</html>

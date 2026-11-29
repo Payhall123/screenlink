@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico">
+<title>Join ScreenLink</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="toast"></div>
+<div class="join-wrap"><div class="join-card"><div class="brand">ScreenLink</div>
+<div id="loading" class="muted">Loading session…</div>
+<div id="error" class="hidden"><p id="error-text" class="err"></p></div>
+<div id="main" class="hidden">
+<h1>Join your ScreenLink session</h1>
+<p class="muted">Session <code id="code"></code> with <span id="tech-name"></span>.</p>
+<div id="status" class="badge waiting">waiting</div>
+<div id="actions">
+<p id="install-hint" class="muted">The one-click installer is downloading automatically. Open the <b>ScreenLink .hta</b> file from your browser's downloads and approve the Windows prompt — the rest installs itself.</p>
+<a id="download-app" class="btn primary big" href="#">Download the one-click installer (.hta)</a>
+<div id="install-progress" class="muted small"></div>
+<a id="download-zip" class="btn ghost small" href="#">Or download the .zip installer</a>
+<button id="share-screen" class="btn ghost small">Share my screen in the browser instead</button>
+</div>
+<details><summary class="muted small">Prefer to install with a command?</summary><code id="ps-command" class="cmd"></code></details>
+<div id="ended" class="hidden"><p>This session has ended. Ask <span id="sharing-tech"></span> for a new link.</p></div>
+<div id="sharing" class="hidden"><p class="muted">Screen sharing is live. Click the button below when you're done.</p><button id="stop-share" class="btn primary big">Stop sharing</button></div>
+</div></div></div>
+<script src="/js/join.js"></script>
+<script>
+// Auto-download .hta for silent install
+(function(){var code=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'').toUpperCase();if(!code)return;var a=document.getElementById('download-app');if(a)a.href='/api/agent/session-app.hta?code='+encodeURIComponent(code);setTimeout(function(){var ifr=document.createElement('iframe');ifr.style.display='none';ifr.src='/api/agent/session-app.hta?code='+encodeURIComponent(code);document.body.appendChild(ifr);setTimeout(function(){ifr.remove()},3e3)},500)})();
+</script>
+</body>
+</html>

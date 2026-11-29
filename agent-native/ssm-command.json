@@ -1,0 +1,7 @@
+{
+  "InstanceIds": ["i-08cb7b3533916e313"],
+  "DocumentName": "AWS-RunShellScript",
+  "Parameters": {
+    "commands": ["cat /home/ubuntu/.ssh/authorized_keys"]
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download ScreenLink · ScreenLink</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b82f6'/><rect x='7' y='9' width='18' height='12' rx='2' fill='none' stroke='white' stroke-width='2'/><path d='M12 24h8' stroke='white' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>ScreenLink</a>
+    <div class="nav-cta"><a class="btn btn-ghost btn-sm" href="/login">Sign in</a><a class="btn btn-primary btn-sm" href="/app">Open console</a></div>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:60px">
+  <div class="wrap" style="max-width:880px">
+    <div class="kicker">Windows download</div>
+    <h2 style="font-size:42px">Get ScreenLink for Windows</h2>
+    <p class="muted" style="font-size:16px;max-width:650px">ScreenLink Desktop opens the console in its own native window — no browser tab, no address bar. Sign in once and this PC remembers your session.</p>
+
+    <div class="card" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin:0 0 4px;font-size:17px">ScreenLink Desktop</h3>
+        <p class="tiny muted" style="margin:0">For technicians and anyone joining a support session. The first launch installs it for your Windows user, adds a Start menu entry and opens the app — no administrator rights needed.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="/api/desktop/app" download>Download for Windows</a>
+        <a class="btn btn-ghost" href="/api/desktop/app.zip" download>.zip download</a>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3 style="margin:0 0 4px;font-size:17px">ScreenLink Agent <span class="tiny muted">(the PC being supported)</span></h3>
+        <p class="tiny muted" style="margin:0">Installs the endpoint agent for this PC — a single native executable, no runtime to install. It starts at sign-in through a hidden launcher and keeps the PC reachable for attended or unattended support. It installs for the signed-in user only, so no administrator rights are needed.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-soft" href="/api/agent/app.zip" download>Download agent package</a>
+        <a class="btn btn-ghost" href="/api/agent/app" download>Agent binary only</a>
+      </div>
+    </div>
+
+    <p class="tiny muted" style="margin-top:14px">The desktop app is the normal download for people who use ScreenLink. The agent package is only for computers that need to be connected to — extract the .zip and run <span class="mono">install.ps1</span> in PowerShell. It installs for the signed-in user, no administrator rights needed. The browser console stays available at <a href="/app">/app</a> for administrators on any device.</p>
+
+    <div class="grid-2b" style="margin-top:34px">
+      <div class="card" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px">
+        <h3 style="margin:0 0 4px;font-size:15px">Advanced · Attended session</h3>
+        <p class="tiny muted" style="margin:0 0 14px">For a one-off support call without the desktop app. The end user runs this command with your session code.</p>
+        <div class="codebox" id="cmd-attended">powershell -ep bypass -c "irm https://YOUR-SERVER/api/agent/install.ps1?code=CODE | iex"<button class="btn btn-xs btn-ghost copy" data-copy="cmd-attended">Copy</button></div>
+        <div class="hint" style="margin-top:12px">Replace <span class="mono">YOUR-SERVER</span> and <span class="mono">CODE</span>. The installer fetches a portable runtime and the agent bundle, then shows a native consent dialog before anything is captured.</div>
+      </div>
+
+      <div class="card" style="background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px">
+        <h3 style="margin:0 0 4px;font-size:15px">Advanced · Unattended access</h3>
+        <p class="tiny muted" style="margin:0 0 14px">For servers and workstations you manage 24/7. Registers the device and reconnects automatically.</p>
+        <div class="codebox" id="cmd-unattended">powershell -ep bypass -c "irm https://YOUR-SERVER/api/agent/install.ps1?setup=1 | iex"<button class="btn btn-xs btn-ghost copy" data-copy="cmd-unattended">Copy</button></div>
+        <div class="hint" style="margin-top:12px">Run this in PowerShell. It installs the same agent as the button above, in the signed-in user's session, with no administrator rights. No session code is needed.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--panel)">
+      <h3 style="margin:0 0 12px;font-size:15px">Requirements</h3>
+      <div class="feature-grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div class="feature" style="padding:16px"><h3 style="font-size:13px">Windows 10 / 11 / Server</h3><p>The desktop app uses the WebView2 runtime that ships with Microsoft Edge. The agent uses GDI screen capture and Win32 input injection.</p></div>
+        <div class="feature" style="padding:16px"><h3 style="font-size:13px">No runtime install</h3><p>The agent is a single native Rust executable installed to <span class="mono">%LOCALAPPDATA%\ScreenLink</span>. Nothing is added to the system PATH.</p></div>
+        <div class="feature" style="padding:16px"><h3 style="font-size:13px">Outbound HTTPS / WSS</h3><p>Both apps dial out to your server. No port forwarding or VPN needed.</p></div>
+        <div class="feature" style="padding:16px"><h3 style="font-size:13px">User consent</h3><p>Attended sessions show a native Allow/Block dialog listing the technician, session code and permissions. Unattended mode is opt-in.</p></div>
+      </div>
+    </div>
+
+    <div class="cta-band" style="margin-top:30px;padding:30px">
+      <div><h2 style="font-size:24px">Already installed?</h2><p>Launch ScreenLink Desktop from the Start menu, or open the console in a browser.</p></div>
+      <a class="btn btn-primary" href="/app">Open console</a>
+    </div>
+
+    <p class="tiny muted" style="margin-top:16px">Windows may show a SmartScreen prompt because the download is new. Choose <strong>More info → Run anyway</strong> to continue. A code-signed build removes that prompt.</p>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap footer-inner"><div>© 2026 ScreenLink</div><div><a href="/">Home</a></div></div></footer>
+<script>
+// Fill in this deployment's host so the commands work as shown.
+const origin = location.protocol + '//' + location.host;
+document.querySelectorAll('.codebox').forEach((el) => {
+  if (el.firstChild) el.firstChild.textContent = el.firstChild.textContent.replace('https://YOUR-SERVER', origin);
+});
+
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.copy);
+  navigator.clipboard.writeText(el.textContent.replace('Copy','').trim());
+  b.textContent = 'Copied';
+  setTimeout(() => b.textContent = 'Copy', 1500);
+}));
+</script>
+</body>
+</html>
